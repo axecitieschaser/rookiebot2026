@@ -40,7 +40,7 @@ open class ManipIOHardware(): ManipIO{
 
 
     override fun setRollerVolt(voltage: Double) {
-        setRollerVolt(voltage)
+        rollerMotor.setVoltage(voltage)
     }
 }
 
