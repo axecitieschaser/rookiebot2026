@@ -6,14 +6,13 @@ import com.revrobotics.spark.config.SparkBaseConfig
 import com.revrobotics.spark.config.SparkMaxConfig
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.util.Units
-import edu.wpi.first.units.Units.Radians
 import frc.team9449.Constants
 
-open class ArmIOHardware(): ArmIO {
+open class ArmIOHardware() : ArmIO {
 
     private val armMotor = SparkMax(Constants.ArmConstants.ARM_MOTOR_ID, SparkLowLevel.MotorType.kBrushless)
-    init{
-        armMotor.apply{armMotorConfig}
+    init {
+        armMotor.apply { armMotorConfig }
     }
     override fun updateInputs(inputs: ArmIO.ArmIOInputs) {
         val armMotorBusVolt = armMotor.busVoltage
@@ -24,12 +23,10 @@ open class ArmIOHardware(): ArmIO {
         inputs.armVolt = armMotorBusVolt * armMotorDutyCycle
     }
 
-    override fun setArmVolt(volt: Double) {
-        armMotor.setVoltage(volt)
+    override fun setArmVolt(armVolt: Double) {
+        armMotor.setVoltage(armVolt)
     }
-    override fun setArmAngle(angle: Double) {
-        setArmAngle(angle)
-    }
+
     companion object {
         val armMotorConfig: SparkBaseConfig = SparkMaxConfig().idleMode(SparkBaseConfig.IdleMode.kBrake).smartCurrentLimit(40)
     }

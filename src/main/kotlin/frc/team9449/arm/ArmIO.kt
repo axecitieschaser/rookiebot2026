@@ -1,7 +1,7 @@
 package frc.team9449.arm
 
-import org.littletonrobotics.junction.AutoLog
 import edu.wpi.first.math.geometry.Rotation2d
+import org.littletonrobotics.junction.AutoLog
 
 interface ArmIO {
     @AutoLog
@@ -13,7 +13,6 @@ interface ArmIO {
 
         @JvmField var armAngle: Rotation2d = Rotation2d()
     }
-    fun updateInputs(input: ArmIOInputs)
+    fun updateInputs(inputs: ArmIOInputs)
     fun setArmVolt(armVolt: Double)
-    fun setArmAngle(armAngle: Double)
 }
