@@ -31,13 +31,17 @@ open class IndexerIOHardware(): IndexerIO {
     }
     //indexerMotorID set to 9 temporarily
     override fun updateInputs(inputs: IndexerIO.IndexerIOInputs) {
-        val indexMotorVolt = indexerMotor.busVoltage
-        val indexMotorDuty = indexerMotor.appliedOutput
+        var indexMotorVolt = indexerMotor.busVoltage
+        var indexMotorDuty = indexerMotor.appliedOutput
         inputs.appliedVolts = indexMotorVolt * indexMotorDuty
         inputs.tempCelsius = indexerMotor.motorTemperature
         inputs.velocityRadPerSec  = Units.rotationsPerMinuteToRadiansPerSecond( indexerMotor.encoder.velocity)
         inputs.currentAmps = indexerMotor.outputCurrent
 
+    }
+
+    override fun setVoltage(volts: Double) {
+        indexerMotor.setVoltage(volts)
     }
     companion object{
         val indexerMotorConfig: SparkBaseConfig = SparkMaxConfig()
