@@ -9,11 +9,11 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode
 import com.revrobotics.spark.config.SparkMaxConfig
 import com.revrobotics.PersistMode
 import com.revrobotics.ResetMode
+import frc.team9449.Constants
 
 open class ManipIOHardware(): ManipIO{
-    val rollerMotorID = 1
     //Temp motor ID please replace
-    private val rollerMotor = SparkMax(rollerMotorID,SparkLowLevel.MotorType.kBrushless )
+    private val rollerMotor = SparkMax(Constants.ManipConstants.ROLLER_MOTOR_ID,SparkLowLevel.MotorType.kBrushless )
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
         val manipMotorBusVolt = rollerMotor.busVoltage
         val manipMotorDutyCycle = rollerMotor.appliedOutput
