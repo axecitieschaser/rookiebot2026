@@ -7,12 +7,12 @@ import com.revrobotics.spark.config.SparkMaxConfig
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.util.Units
 import edu.wpi.first.units.Units.Radians
-import frc.team9449.ArmConstants.ARM_MOTOR_ID
+import frc.team9449.ArmConstants
 
 open class ArmIOHardware(): ArmIO {
 
 
-    private val armMotor = SparkMax(ARM_MOTOR_ID, SparkLowLevel.MotorType.kBrushless)
+    private val armMotor = SparkMax(ArmConstants.ARM_MOTOR_ID, SparkLowLevel.MotorType.kBrushless)
     init{
         armMotor.apply{armMotorConfig}
     }
