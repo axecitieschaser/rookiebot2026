@@ -1,10 +1,7 @@
 package frc.team9449
 
 object Constants {
-    var CURRENT_MODE
-    if (RobotBase.isReal()) {
-        CURRENT_MODE=Mode.REAL
-    }
+    val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
     object AutoConstants {
 
