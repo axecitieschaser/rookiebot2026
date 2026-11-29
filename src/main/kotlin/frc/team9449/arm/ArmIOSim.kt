@@ -6,18 +6,19 @@ import com.revrobotics.spark.SparkMax
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.math.util.Units
+import frc.team9449.ArmConstants.ARM_MOTOR_ID
 
 class ArmIOSim: ArmIOHardware() {
-    val armMotor = 6
+
 
     //temp motor ID please fix
-    val armMotorSim = SparkMaxSim(SparkMax(armMotorID, SparkLowLevel.MotorType.kBrushless), DCMotor.getNEO(1))
+    val armMotorSim = SparkMaxSim(SparkMax(ARM_MOTOR_ID, SparkLowLevel.MotorType.kBrushless), DCMotor.getNEO(1))
     override fun updateInputs(inputs: ArmIO.ArmIOInputs) {
+        super.updateInputs(inputs)
         val armMotorBusVolt = armMotorSim.busVoltage
         val armMotorDutyCycle = armMotorSim.appliedOutput
 
         inputs.armVelo = Units.rotationsPerMinuteToRadiansPerSecond(armMotorSim.velocity)
-        inputs.armAngle = Rotation2d(armMotorSim.position * (Math.PI * 2))
         inputs.armVolt = armMotorBusVolt * armMotorDutyCycle
     }
 }
