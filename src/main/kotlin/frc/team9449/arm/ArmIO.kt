@@ -10,10 +10,7 @@ interface ArmIO {
         @JvmField var armVelo: Double = 0.0
 
         @JvmField var armVolt: Double = 0.0
-
-        @JvmField var armAngle: Rotation2d = Rotation2d()
     }
     fun updateInputs(input: ArmIOInputs)
     fun setArmVolt(armVolt: Double)
-    fun setArmAngle(armAngle: Double)
 }
