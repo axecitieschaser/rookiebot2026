@@ -1,21 +1,21 @@
 package frc.team9449
 
-object Constants
+object Constants {
+    var CURRENT_MODE
+    if (RobotBase.isReal()) {
+        CURRENT_MODE=Mode.REAL
+    }
+
+    object AutoConstants {
+
+    }
+    object VisionConstants {
+
+    }
+    object FieldConstants {
+
+    }
+}
 enum class Mode {
     REAL, SIM, REPLAY
-}
-var CURRENT_MODE
-var robot_is_running //HOW AM I SUPPOSED TO KNOW IF THE ROBOT IS RUNNING
-if (robot_is_running) {
-    CURRENT_MODE=Mode.REAL
-}
-
-object AutoConstants {
-
-}
-object VisionConstants {
-
-}
-object FieldConstants {
-
 }
