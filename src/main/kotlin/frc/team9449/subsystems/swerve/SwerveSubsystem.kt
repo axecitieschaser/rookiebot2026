@@ -7,12 +7,24 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase
 import org.littletonrobotics.junction.Logger
 
 class SwerveSubsystem(private val io: SwerveIO) : SubsystemBase() {
+    // Move to Constants
+    val TURN_PID_KP = 0.1
+    val TURN_PID_KI = 0.1
+    val TURN_PID_KD = 0.1
+    val DRIVE_PID_KP = 0.1
+    val DRIVE_PID_KI = 0.1
+    val DRIVE_PID_KD = 0.1
+    val DRIVE_PID_TOLERANCE = 0.1
+    val TURN_PID_TOLERANCE = 0.1
     private val inputs: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
-    private val controller: PIDController = PIDController(0.1, 0.09, 0.01)
+    private val turnController: PIDController = PIDController(TURN_PID_KP, TURN_PID_KI, TURN_PID_KD)
+    private val driveController: PIDController = PIDController(DRIVE_PID_KP, DRIVE_PID_KI, DRIVE_PID_KD)
 
     init {
-        controller.enableContinuousInput(-Math.PI, Math.PI)
-        controller.setTolerance(0.1) // in radians
+        turnController.enableContinuousInput(-Math.PI, Math.PI)
+        driveController.enableContinuousInput(-Math.PI, Math.PI)
+        turnController.setTolerance(TURN_PID_TOLERANCE) // in radians
+        driveController.setTolerance(DRIVE_PID_TOLERANCE)
     }
 
     override fun periodic() {
@@ -20,26 +32,27 @@ class SwerveSubsystem(private val io: SwerveIO) : SubsystemBase() {
         io.updateInputs(inputs)
         Logger.processInputs("Swerve", inputs)
 
-        if (controller.atSetpoint()) {
-            io.updateAppliedVoltageTurn(0.0)
-        } else {
-            controller.calculate(inputs.angleTurn.radians)
-        }
+        io.setTurnVolt(turnController.calculate(inputs.angleTurn.radians))
+        io.setDriveVolt(driveController.calculate(inputs.angleTurn.radians))
     }
 
     // debugger; is that velocity or volts?
-    fun setDriveVelocity(voltage: Double): Command =
+    fun setDriveVelocity(velocity: Double): Command =
         runOnce {
-            io.updateVelocityDrive(voltage)
+            driveController.setSetpoint(velocity)
         }
 
-    fun stopMotor(): Command =
+    fun stopDriveMotor(): Command =
         runOnce {
-            io.updateAppliedVoltageDrive(0.0)
+            io.setDriveVolt(0.0)
+        }
+    fun stopTurnMotor(): Command =
+        runOnce {
+            io.setDriveVolt(0.0)
         }
 
     fun setAngle(angle: Rotation2d): Command =
         runOnce {
-            controller.setSetpoint(angle.radians)
+            turnController.setSetpoint(angle.radians)
         }
 }
