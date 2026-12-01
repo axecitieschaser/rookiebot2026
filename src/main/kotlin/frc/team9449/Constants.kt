@@ -1,5 +1,7 @@
 package frc.team9449
 
+import edu.wpi.first.wpilibj.RobotBase
+
 object Constants {
     val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
