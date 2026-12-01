@@ -1,5 +1,4 @@
 package frc.team9449.Manip
-import edu.wpi.first.math.geometry.Rotation2d
 import org.littletonrobotics.junction.AutoLog
 
 interface ManipIO {
@@ -7,8 +6,7 @@ interface ManipIO {
     open class ManipIOInputs {
         @JvmField var rollerVoltage = 0.0
 
-        @JvmField var rollerVelo = 0.0 //rad per sec
-
+        @JvmField var rollerVelo = 0.0 // rad per sec
     }
     fun updateInputs(inputs: ManipIOInputs) {}
     fun setRollerVolt(voltage: Double)
