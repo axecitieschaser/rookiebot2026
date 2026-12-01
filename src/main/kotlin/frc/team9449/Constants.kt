@@ -22,6 +22,9 @@ object Constants {
         const val LASER_CAN_BOTTOM_Y =1 //Temporary
         const val LASER_CAN_BOTTOM_H =1 //Temp
         const val LASER_CAN_BOTTOM_W =1 //Temp
+        const val SIDE_LASER_CAN_DETECTION_RANGE =4 //Temp
+        const val BOTTOM_LASER_CAN_DETECTION_RANGE =4
+        const val INDEXER_MOTOR_RUNNING_VOLT =6.0
 
     }
 }

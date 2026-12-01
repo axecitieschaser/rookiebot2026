@@ -8,6 +8,7 @@ import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.AutoLog
 import java.util.function.BooleanSupplier
 import java.util.function.Predicate.not
+import frc.team9449.Constants.IndexerConstants
 
 class IndexerIOSubsystem(private val io: IndexerIO) : SubsystemBase() {
     private val inputs: IndexerIOInputsAutoLogged = IndexerIOInputsAutoLogged()
@@ -26,16 +27,17 @@ class IndexerIOSubsystem(private val io: IndexerIO) : SubsystemBase() {
         runOnce{
         io.setVoltage(0.0)
     }
-    fun indexNormal(BeamBreakTripped: BooleanSupplier): Command=
+    fun indexNormal(sideBeamBreakTripped: BooleanSupplier, bottomBeamBreakTripped: BooleanSupplier): Command=
         Commands.sequence(
-            runOnce{io.setVoltage(6.0)},
-            TODO("Implement LaserCANs First Before BeamBreak Detection"),
+            runOnce{io.setVoltage(IndexerConstants.INDEXER_MOTOR_RUNNING_VOLT)},
+            WaitUntilCommand(sideBeamBreakTripped),
+            WaitUntilCommand(bottomBeamBreakTripped),
             runOnce{io.setVoltage(0.0)}
         )
 
     fun indexReverse(BeamBreakTripped: BooleanSupplier): Command=
         Commands.sequence(
-            runOnce{io.setVoltage(-6.0)},
+            runOnce{io.setVoltage(-IndexerConstants.INDEXER_MOTOR_RUNNING_VOLT)},
             TODO("Implement LaserCANs First Before BeamBreak Detection"),
             runOnce{io.setVoltage(0.0)}
         )

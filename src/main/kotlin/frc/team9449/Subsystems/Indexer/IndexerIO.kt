@@ -15,7 +15,9 @@ interface IndexerIO {
 
         @JvmField var tempCelsius: Double = 0.0
 
-        @JvmField var beamBreakTripped: Boolean = false
+        @JvmField var sideBeamBreakTripped: Boolean = false
+
+        @JvmField var bottomBeamBreakTripped: Boolean = false
 
         @JvmField var LaserCANConnected: Boolean = false
     }

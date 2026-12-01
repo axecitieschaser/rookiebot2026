@@ -29,6 +29,7 @@ open class IndexerIOHardware(): IndexerIO {
 
 
     }
+
     //indexerMotorID set to 9 temporarily
     override fun updateInputs(inputs: IndexerIO.IndexerIOInputs) {
         var indexMotorVolt = indexerMotor.busVoltage
@@ -38,15 +39,25 @@ open class IndexerIOHardware(): IndexerIO {
         inputs.velocityRadPerSec  = Units.rotationsPerMinuteToRadiansPerSecond( indexerMotor.encoder.velocity)
         inputs.currentAmps = indexerMotor.outputCurrent
 
+        inputs.sideBeamBreakTripped = sideLaserCAN.measurement.status != null
+                && sideLaserCAN.measurement.status == 0 &&
+                sideLaserCAN.measurement.distance_mm <= IndexerConstants.SIDE_LASER_CAN_DETECTION_RANGE
+
+        inputs.bottomBeamBreakTripped = bottomLaserCAN.measurement.status != null
+                && bottomLaserCAN.measurement.status == 0
+                && bottomLaserCAN.measurement.distance_mm <= IndexerConstants.BOTTOM_LASER_CAN_DETECTION_RANGE
+
     }
 
     override fun setVoltage(volts: Double) {
         indexerMotor.setVoltage(volts)
+
     }
     companion object{
         val indexerMotorConfig: SparkBaseConfig = SparkMaxConfig()
             .idleMode(SparkBaseConfig.IdleMode.kCoast)
             .smartCurrentLimit(40)
+
 
     }
 }
