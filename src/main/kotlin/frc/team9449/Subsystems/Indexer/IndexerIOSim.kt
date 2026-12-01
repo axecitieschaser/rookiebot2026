@@ -5,36 +5,30 @@ import com.revrobotics.spark.SparkLowLevel
 import com.revrobotics.spark.SparkMax
 import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.math.system.plant.LinearSystemId
-import edu.wpi.first.math.util.Units
-import edu.wpi.first.wpilibj.simulation.DCMotorSim
 import edu.wpi.first.wpilibj.simulation.FlywheelSim
-import edu.wpi.first.wpilibj2.command.Command
-import edu.wpi.first.wpilibj2.command.Commands.runOnce
 import frc.team9449.Constants.IndexerConstants
 import frc.team9449.IndexerIO
 
+class IndexerIOSim : IndexerIOHardware() {
 
-class IndexerIOSim: IndexerIOHardware() {
-
-    //Motor ID set to 1 temporarly
+    // Motor ID set to 1 temporarly
     val indexerMotorSim = SparkMaxSim(SparkMax(IndexerConstants.INDEXER_MOTOR_ID, SparkLowLevel.MotorType.kBrushless), DCMotor.getNEO(1))
-    val flywheelSim = FlywheelSim(LinearSystemId.createFlywheelSystem(
+    val flywheelSim = FlywheelSim(
+        LinearSystemId.createFlywheelSystem(
+            DCMotor.getNEO(1),
+            1.0, // Change Later Random Number
+            1.0
+        ), // Random Number Change Later
         DCMotor.getNEO(1),
-        1.0,//Change Later Random Number
-        1.0), //Random Number Change Later
-        DCMotor.getNEO(1),
-        1.0 //Random number Change Later
+        1.0 // Random number Change Later
     )
     override fun updateInputs(inputs: IndexerIO.IndexerIOInputs) {
         super.updateInputs(inputs)
         flywheelSim.update(0.02)
     }
 
-
     override fun setVoltage(volts: Double) {
-        indexerMotorSim.appliedOutput = volts/indexerMotorSim.busVoltage
+        indexerMotorSim.appliedOutput = volts / indexerMotorSim.busVoltage
         flywheelSim.inputVoltage = volts
     }
-
-
 }

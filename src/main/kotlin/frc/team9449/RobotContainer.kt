@@ -1,7 +1,7 @@
 package frc.team9449
+import frc.team9449.Constants.Mode
 import frc.team9449.Subsystems.Indexer.IndexerIOHardware
 import frc.team9449.Subsystems.Indexer.IndexerIOSim
-import frc.team9449.Constants.Mode
 
 object RobotContainer {
     val Indexer: IndexerIOSubsystem =
