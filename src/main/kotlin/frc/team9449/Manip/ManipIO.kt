@@ -7,6 +7,8 @@ interface ManipIO {
         @JvmField var rollerVoltage = 0.0
 
         @JvmField var rollerVelo = 0.0 // rad per sec
+
+        @JvmField var rollerSupplyCurrent = 0.0
     }
     fun updateInputs(inputs: ManipIOInputs) {}
     fun setRollerVolt(voltage: Double)
