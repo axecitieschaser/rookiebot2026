@@ -9,7 +9,7 @@ import frc.robot.lib.BLine.FollowPath
 import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
-class BLineRoutines(private val drive: DriveSubsystem,  private val manip: ManipSubsystem, private val arm: ArmSubsystem){
+class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipSubsystem, private val arm: ArmSubsystem) {
     private val rotationController = PIDController(1.0, 0.0, 1.0)
     private val translationController = PIDController(2.0, 0.0, 0.0)
     private val crosstrackController = PIDController(0.2, 0.0, 0.0)
@@ -18,10 +18,11 @@ class BLineRoutines(private val drive: DriveSubsystem,  private val manip: Manip
         drive,
         placeholder,
         placeholder,
-        {speeds: ChassisSpeeds ->driveSubsystem.setControl(applyRobotSpeeds.withSpeeds(speeds))},
+        { speeds: ChassisSpeeds -> driveSubsystem.setControl(applyRobotSpeeds.withSpeeds(speeds)) },
         translationController,
         rotationController,
-        crosstrackController).withDefaultShouldFlip()
+        crosstrackController
+    ).withDefaultShouldFlip()
 
     fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
         chooser.addDefaultOption("Do Nothing", Commands.none())
@@ -41,14 +42,12 @@ class BLineRoutines(private val drive: DriveSubsystem,  private val manip: Manip
         registerEventTriggers()
     }
     private fun registerEventTriggers() {
+        FollowPath.registerEventTrigger("manipUp", manip.upCommand())
+        FollowPath.registerEventTrigger("manipDown", manip.downCommand())
 
-            FollowPath.registerEventTrigger("manipUp", manip.upCommand())
-            FollowPath.registerEventTrigger("manipDown", manip.downCommand())
-
-            FollowPath.registerEventTrigger("liftL1", arm.level1Command())
-            FollowPath.registerEventTrigger("liftL2", arm.level2Command())
-            FollowPath.registerEventTrigger("liftL3", arm.level3Command())
-
+        FollowPath.registerEventTrigger("liftL1", arm.level1Command())
+        FollowPath.registerEventTrigger("liftL2", arm.level2Command())
+        FollowPath.registerEventTrigger("liftL3", arm.level3Command())
     }
     private fun twoplustwo(): Command {
         // builderReset
@@ -66,15 +65,13 @@ class BLineRoutines(private val drive: DriveSubsystem,  private val manip: Manip
 
         )
     }
-    private fun score4oven(): Command {
+    private fun scoreDepot(): Command {
         // builderReset
         // builderRegular
         return Commands.sequence(
             // align drive modules
             // score in oven
-            // builderReset.build(Path("emily_4oven.json"))
-            // start intake and stop intake event triggers
-            // score in oven x2
+            // builderReset.build(Path("emily_oven.json"))
         )
     }
 }
