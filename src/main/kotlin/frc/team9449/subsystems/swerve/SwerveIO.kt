@@ -12,20 +12,16 @@ interface SwerveIO {
     open class SwerveIOInputs {
         @JvmField var velocityTurn: Double = 0.0
 
-        @JvmField var appliedVoltageTurn: Double = 0.0
+        @JvmField var turnVolt: Double = 0.0
 
         @JvmField var angleTurn: Rotation2d = Rotation2d()
 
         @JvmField var velocityDrive: Double = 0.0
 
-        @JvmField var appliedVoltageDrive: Double = 0.0
+        @JvmField var driveVolt: Double = 0.0
     }
 
-    fun updateVelocityTurn(velocity: Double)
-    fun updateAppliedVoltageTurn(voltage: Double)
-    fun updateAngleTurn(angle: Rotation2d)
-    fun updateVelocityDrive(velocity: Double)
-    fun updateAppliedVoltageDrive(voltage: Double)
-
+    fun setTurnVolt(volts: Double)
+    fun setDriveVolt(volts: Double)
     fun updateInputs(inputs: SwerveIOInputs)
 }
