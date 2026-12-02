@@ -5,22 +5,14 @@ import edu.wpi.first.wpilibj.RobotBase
 object Constants {
     val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
-    object AutoConstants {
-
-    }
-    object VisionConstants {
-
-    }
-    object FieldConstants {
-
-    }
+    object AutoConstants
+    object VisionConstants
+    object FieldConstants
 }
-    enum class Mode {
-        REAL,
-        SIM,
-        REPLAY
-
-
+enum class Mode {
+    REAL,
+    SIM,
+    REPLAY
 }
 object SwerveDriveConstants {
 
@@ -37,4 +29,5 @@ object RobotConstants {
     const val ROBOT_WIDTH = 2.0
     const val ROBOT_LENGTH = 2.0
     const val WHEEL_DIAMETER_METERS = 2.0
+    const val MAX_LINEAR_SPEED = 2.0
 }

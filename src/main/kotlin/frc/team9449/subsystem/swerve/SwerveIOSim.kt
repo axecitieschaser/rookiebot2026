@@ -1,4 +1,4 @@
-package frc.team9449.swerve
+package frc.team9449.subsystem.swerve
 
 import com.revrobotics.sim.SparkMaxSim
 import com.revrobotics.spark.SparkLowLevel
@@ -6,13 +6,12 @@ import com.revrobotics.spark.SparkMax
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.system.plant.DCMotor
 
-class SwerveIOSim : SwerveIO {
+class SwerveIOSim(turnMotorID: Int, driveMotorID: Int) : SwerveIO {
     // this is an example of the DC moter Sim
     // Move to Constants
-    val TurnMotorID = 1
-    val DriveMotorID = 2
-    val turnMotor = SparkMaxSim(SparkMax(TurnMotorID, SparkLowLevel.MotorType.kBrushless), DCMotor.getNEO(1))
-    val driveMotor = SparkMaxSim(SparkMax(DriveMotorID, SparkLowLevel.MotorType.kBrushless), DCMotor.getNEO(1))
+
+    val turnMotor = SparkMaxSim(SparkMax(turnMotorID, SparkLowLevel.MotorType.kBrushless), DCMotor.getNEO(1))
+    val driveMotor = SparkMaxSim(SparkMax(driveMotorID, SparkLowLevel.MotorType.kBrushless), DCMotor.getNEO(1))
 
     //
     override fun setDriveVolt(volts: Double) {

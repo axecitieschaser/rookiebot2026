@@ -1,4 +1,4 @@
-package frc.team9449.swerve
+package frc.team9449.subsystem.swerve
 
 import com.revrobotics.spark.SparkLowLevel
 import com.revrobotics.spark.SparkMax

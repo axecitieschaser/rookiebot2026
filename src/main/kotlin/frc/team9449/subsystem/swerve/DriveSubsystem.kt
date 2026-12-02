@@ -1,4 +1,4 @@
-package frc.team9449.swerve
+package frc.team9449.subsystem.swerve
 
 import edu.wpi.first.math.controller.PIDController
 import edu.wpi.first.math.geometry.Translation2d
@@ -76,6 +76,26 @@ class DriveSubsystem(
         Logger.processInputs("SwerveFR", inputsFR)
         Logger.processInputs("SwerveBL", inputsBL)
         Logger.processInputs("SwerveBR", inputsBR)
+
+        val flDriveVolt = flDrive.calculate(inputsFL.velocityDrive)
+        val frDriveVolt = frDrive.calculate(inputsFR.velocityDrive)
+        val blDriveVolt = blDrive.calculate(inputsBL.velocityDrive)
+        val brDriveVolt = brDrive.calculate(inputsBR.velocityDrive)
+
+        flIO.setDriveVolt(flDriveVolt)
+        frIO.setDriveVolt(frDriveVolt)
+        blIO.setDriveVolt(blDriveVolt)
+        brIO.setDriveVolt(brDriveVolt)
+
+        val flTurnVolt = flTurn.calculate(inputsFL.velocityTurn)
+        val frTurnVolt = frTurn.calculate(inputsFR.velocityTurn)
+        val blTurnVolt = blTurn.calculate(inputsBL.velocityTurn)
+        val brTurnVolt = brTurn.calculate(inputsBR.velocityTurn)
+
+        flIO.setTurnVolt(flTurnVolt)
+        frIO.setTurnVolt(frTurnVolt)
+        blIO.setTurnVolt(blTurnVolt)
+        brIO.setTurnVolt(brTurnVolt)
     }
 
     // Make a command to set the speeds of the modules with parameters for the forward speed, sideways speed, and rotation speed, all as DoubleSuppliers.
@@ -85,9 +105,9 @@ class DriveSubsystem(
         rotation: DoubleSupplier
     ): Command =
         run {
-            val driveForward = forward.asDouble
-            val driveSideways = sideways.asDouble
-            val driveRotation = rotation.asDouble
+            val driveForward = forward.asDouble * RobotConstants.MAX_LINEAR_SPEED
+            val driveSideways = sideways.asDouble * RobotConstants.MAX_LINEAR_SPEED
+            val driveRotation = rotation.asDouble * RobotConstants.MAX_LINEAR_SPEED
 
             // Use the kinematics calculator to convert this to module states.
             val speeds = ChassisSpeeds(
