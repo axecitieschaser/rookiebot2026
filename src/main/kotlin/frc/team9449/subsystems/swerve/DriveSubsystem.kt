@@ -21,7 +21,6 @@ class DriveSubsystem(
 ) : SubsystemBase() {
     // Move to Constants
 
-
     // When you initialize the class, make 4 ModuleIOInputsAutoLogged.
     private val inputsFL: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
     private val inputsFR: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
@@ -45,7 +44,7 @@ class DriveSubsystem(
     val flDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
     val frDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
     val blDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
-    val brDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP,SwerveDriveConstants. DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
+    val brDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
     val flTurn: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
     val frTurn: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
     val blTurn: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
