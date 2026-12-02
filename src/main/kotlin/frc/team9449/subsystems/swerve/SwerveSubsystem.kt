@@ -5,26 +5,20 @@ import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import org.littletonrobotics.junction.Logger
+import frc.team9449.SwerveDriveConstants
 
 class SwerveSubsystem(private val io: SwerveIO) : SubsystemBase() {
     // Move to Constants
-    val TURN_PID_KP = 0.1
-    val TURN_PID_KI = 0.1
-    val TURN_PID_KD = 0.1
-    val DRIVE_PID_KP = 0.1
-    val DRIVE_PID_KI = 0.1
-    val DRIVE_PID_KD = 0.1
-    val DRIVE_PID_TOLERANCE = 0.1
-    val TURN_PID_TOLERANCE = 0.1
+
     private val inputs: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
-    private val turnController: PIDController = PIDController(TURN_PID_KP, TURN_PID_KI, TURN_PID_KD)
-    private val driveController: PIDController = PIDController(DRIVE_PID_KP, DRIVE_PID_KI, DRIVE_PID_KD)
+    private val turnController: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
+    private val driveController: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
 
     init {
         turnController.enableContinuousInput(-Math.PI, Math.PI)
         driveController.enableContinuousInput(-Math.PI, Math.PI)
-        turnController.setTolerance(TURN_PID_TOLERANCE) // in radians
-        driveController.setTolerance(DRIVE_PID_TOLERANCE)
+        turnController.setTolerance(SwerveDriveConstants.TURN_PID_TOLERANCE) // in radians
+        driveController.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
     }
 
     override fun periodic() {
